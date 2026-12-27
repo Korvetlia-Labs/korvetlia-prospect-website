@@ -1,0 +1,47 @@
+---
+const { title = 'Korvetlia Prospect' } = Astro.props
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content="CRM comercial offline-first. Gestão de contatos, leads, oportunidades, funis e relatórios, sem internet, sem servidor, sem assinatura." />
+  <link rel="icon" href="/korvetlia-prospect-website/favicon.svg" />
+  <style>
+    :root { --deep:#061B49; --navy:#07132E; --electric:#0866FF; --cyan:#25D9FF; --graphite:#171D2A; --neutral:#8792A6; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,sans-serif;background:var(--navy);color:#E6ECF5;line-height:1.6}
+    a{color:var(--cyan);text-decoration:none}
+    header{background:var(--deep);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}
+    header nav a{margin-left:1.5rem;color:#E6ECF5}
+    main{max-width:1100px;margin:0 auto;padding:2rem}
+    h1{font-size:2.2rem;margin-bottom:1rem;color:var(--cyan)}
+    h2{font-size:1.5rem;margin:2rem 0 1rem;color:var(--electric)}
+    .hero{padding:4rem 2rem;text-align:center}
+    .hero h1{font-size:3rem}
+    .btn{display:inline-block;background:var(--electric);color:#fff;padding:.7rem 1.4rem;border-radius:.5rem;margin:.5rem}
+    footer{border-top:1px solid rgba(255,255,255,.1);padding:2rem;text-align:center;color:var(--neutral);margin-top:3rem}
+    ul{padding-left:1.5rem;margin:.5rem 0}
+    li{margin:.3rem 0}
+  </style>
+</head>
+<body>
+  <header>
+    <strong>KORVETLIA PROSPECT</strong>
+    <nav>
+      <a href="/korvetlia-prospect-website/">Início</a>
+      <a href="/korvetlia-prospect-website/features">Funcionalidades</a>
+      <a href="/korvetlia-prospect-website/offline">Offline</a>
+      <a href="/korvetlia-prospect-website/platforms">Plataformas</a>
+      <a href="/korvetlia-prospect-website/downloads">Downloads</a>
+      <a href="/korvetlia-prospect-website/faq">FAQ</a>
+    </nav>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer>Korvetlia Prospect — CRM comercial offline-first. © 2026 Korvetlia Labs.</footer>
+</body>
+</html>

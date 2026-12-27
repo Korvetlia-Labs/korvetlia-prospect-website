@@ -21,3 +21,4 @@ npm run preview
 ## Validação manual
 - `curl -sI` na URL pública retornando HTTP 200.
 - Conferir links internos com `grep href` no `dist/` e acessar `/downloads/`.
+- Links de download atuais: artefatos da release v1.0.0 compilados pelo workflow Release (Linux AppImage/DEB/RPM/tar.gz, Windows EXE/MSI, macOS arm64 DMG) e checksums `SHA256SUMS.txt`.

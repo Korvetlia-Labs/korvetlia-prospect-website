@@ -1,22 +1,33 @@
 ---
 import Base from '../layouts/Base.astro'
+const r = 'https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0'
 ---
 <Base title="Downloads — Korvetlia Prospect">
   <h1>Downloads — v1.0.0</h1>
-  <p>Artefatos publicados na release <a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/tag/v1.0.0">v1.0.0 no GitHub</a>. Verifique os checksums em <a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
-  <h2>Linux x86_64 (validado)</h2>
+  <p>Artefatos publicados na release <a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/tag/v1.0.0">v1.0.0 no GitHub</a>. Verifique os checksums em <a href={`${r}/SHA256SUMS.txt`}>SHA256SUMS.txt</a>.</p>
+
+  <h2>Linux x86_64 — validado</h2>
   <ul>
-    <li><a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/korvetlia-prospect_1.0.0_amd64.AppImage">AppImage</a></li>
-    <li><a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/korvetlia-prospect_1.0.0_amd64.deb">Pacote DEB</a></li>
-    <li><a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/korvetlia-prospect-1.0.0-1.x86_64.rpm">Pacote RPM</a></li>
-    <li><a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/korvetlia-prospect_1.0.0_x86_64.tar.gz">Pacote tar.gz</a></li>
+    <li><a href={`${r}/Korvetlia.Prospect_1.0.0_amd64.AppImage`}>AppImage</a></li>
+    <li><a href={`${r}/Korvetlia.Prospect_1.0.0_amd64.deb`}>Pacote DEB</a></li>
+    <li><a href={`${r}/Korvetlia.Prospect-1.0.0-1.x86_64.rpm`}>Pacote RPM</a></li>
+    <li><a href={`${r}/Korvetlia.Prospect_1.0.0_x86_64.tar.gz`}>Pacote tar.gz</a></li>
   </ul>
-  <h2>Outras plataformas</h2>
-  <p>Os alvos Windows, macOS, Android e iOS estão preparados na toolchain Tauri e nos workflows de CI, mas ainda não possuem artefatos validados nesta versão. Consulte <a href="/korvetlia-prospect-website/plataformas">Plataformas</a>.</p>
-  <h2>Instalação rápida (Linux)</h2>
+  <p class="muted">Instalação: <code>chmod +x</code> no AppImage e execute; DEB com <code>sudo dpkg -i</code>; RPM com <code>sudo rpm -i</code>.</p>
+
+  <h2>Windows x86_64 — compilado em CI, não testado em dispositivo</h2>
   <ul>
-    <li>AppImage: <code>chmod +x korvetlia-prospect_1.0.0_amd64.AppImage</code> e execute.</li>
-    <li>DEB: <code>sudo dpkg -i korvetlia-prospect_1.0.0_amd64.deb</code>.</li>
-    <li>RPM: <code>sudo rpm -i korvetlia-prospect-1.0.0-1.x86_64.rpm</code>.</li>
+    <li><a href={`${r}/Korvetlia.Prospect_1.0.0_x64-setup.exe`}>Instalador EXE (NSIS)</a></li>
+    <li><a href={`${r}/Korvetlia.Prospect_1.0.0_x64_en-US.msi`}>Pacote MSI</a></li>
   </ul>
+  <p class="muted">Requer Windows 10/11 x86_64 e WebView2 Runtime. Instalação, abertura e desinstalação ainda não foram validadas em máquina Windows.</p>
+
+  <h2>macOS Apple Silicon (arm64) — compilado em CI, não testado em dispositivo</h2>
+  <ul>
+    <li><a href={`${r}/Korvetlia.Prospect_1.0.0_aarch64.dmg`}>Instalador DMG (arm64)</a></li>
+  </ul>
+  <p class="muted">Artefato sem assinatura Developer ID nem notarização; o Gatekeeper pode exigir autorização manual. Não há build Intel x86_64 nesta release.</p>
+
+  <h2>Android e iOS</h2>
+  <p>Ainda não há artefatos publicados. O projeto está preparado para a toolchain Tauri 2 mobile e o workflow <code>mobile.yml</code> está pronto para execução quando houver SDK/runners/credenciais. Consulte <a href="/korvetlia-prospect-website/plataformas">Plataformas</a>.</p>
 </Base>

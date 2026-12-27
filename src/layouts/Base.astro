@@ -1,5 +1,10 @@
 ---
-const { title = 'Korvetlia Prospect' } = Astro.props
+interface Props { title?: string; description?: string }
+const { title = 'Korvetlia Prospect — CRM comercial offline-first', description = 'CRM comercial offline-first: contatos, empresas, leads, oportunidades, funis, atividades, tarefas, relatórios e exportação. Sem internet, sem servidor, sem assinatura.' } = Astro.props
+const base = import.meta.env.BASE_URL
+const nav = [
+  ['/', 'Início'], ['/sobre', 'Sobre'], ['/funcionalidades', 'Funcionalidades'], ['/offline', 'Offline'], ['/plataformas', 'Plataformas'], ['/downloads', 'Downloads'], ['/documentacao', 'Documentação'], ['/faq', 'FAQ'],
+]
 ---
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -7,41 +12,73 @@ const { title = 'Korvetlia Prospect' } = Astro.props
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
-  <meta name="description" content="CRM comercial offline-first. Gestão de contatos, leads, oportunidades, funis e relatórios, sem internet, sem servidor, sem assinatura." />
-  <link rel="icon" href="/korvetlia-prospect-website/favicon.svg" />
-  <style>
-    :root { --deep:#061B49; --navy:#07132E; --electric:#0866FF; --cyan:#25D9FF; --graphite:#171D2A; --neutral:#8792A6; }
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#07132E" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <link rel="icon" type="image/png" href={`${base}favicon.png`} />
+  <style is:global>
+    :root { --deep:#061B49; --navy:#07132E; --electric:#0866FF; --cyan:#25D9FF; --graphite:#171D2A; --neutral:#8792A6; --surface:#0E1B3D; }
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:system-ui,sans-serif;background:var(--navy);color:#E6ECF5;line-height:1.6}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--navy);color:#E6ECF5;line-height:1.65}
     a{color:var(--cyan);text-decoration:none}
-    header{background:var(--deep);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between}
-    header nav a{margin-left:1.5rem;color:#E6ECF5}
-    main{max-width:1100px;margin:0 auto;padding:2rem}
-    h1{font-size:2.2rem;margin-bottom:1rem;color:var(--cyan)}
-    h2{font-size:1.5rem;margin:2rem 0 1rem;color:var(--electric)}
-    .hero{padding:4rem 2rem;text-align:center}
-    .hero h1{font-size:3rem}
-    .btn{display:inline-block;background:var(--electric);color:#fff;padding:.7rem 1.4rem;border-radius:.5rem;margin:.5rem}
-    footer{border-top:1px solid rgba(255,255,255,.1);padding:2rem;text-align:center;color:var(--neutral);margin-top:3rem}
-    ul{padding-left:1.5rem;margin:.5rem 0}
+    a:hover{text-decoration:underline}
+    header{background:linear-gradient(90deg,var(--deep),var(--graphite));padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.08)}
+    .brand{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:700;letter-spacing:.03em}
+    .brand img{height:38px;width:auto}
+    nav{display:flex;flex-wrap:wrap;gap:.9rem}
+    nav a{color:#DCE6F5;font-size:.92rem}
+    nav a:hover{color:var(--cyan)}
+    main{max-width:1080px;margin:0 auto;padding:2rem 1.25rem 3rem}
+    h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:1rem;color:var(--cyan)}
+    h2{font-size:1.35rem;margin:2rem 0 .8rem;color:#8FC4FF}
+    p{margin:.6rem 0;color:#CFDAEA}
+    ul,ol{padding-left:1.4rem;margin:.6rem 0;color:#CFDAEA}
     li{margin:.3rem 0}
+    .hero{padding:3rem 1rem;text-align:center;background:radial-gradient(circle at 50% 0%, rgba(8,102,255,.25), transparent 60%);border-radius:1rem;border:1px solid rgba(255,255,255,.08)}
+    .hero h1{font-size:clamp(2rem,6vw,3.2rem)}
+    .hero p{max-width:720px;margin:.8rem auto 1.5rem;font-size:1.1rem}
+    .btn{display:inline-block;background:var(--electric);color:#fff;padding:.7rem 1.4rem;border-radius:.5rem;margin:.3rem;font-weight:600;border:1px solid transparent}
+    .btn:hover{text-decoration:none;background:#0a5be0}
+    .btn.ghost{background:transparent;border-color:var(--cyan);color:var(--cyan)}
+    .card{background:var(--surface);border:1px solid rgba(255,255,255,.09);border-radius:.8rem;padding:1.2rem;margin:1rem 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1rem 0}
+    .muted{color:var(--neutral)}
+    .support img{height:60px !important;width:217px !important;display:block}
+    .support .links{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+    footer{border-top:1px solid rgba(255,255,255,.1);padding:2rem 1.25rem;text-align:center;color:var(--neutral);font-size:.9rem}
+    footer a{color:#9CC7FF;margin:0 .4rem}
+    code{background:rgba(255,255,255,.08);padding:.1rem .35rem;border-radius:.3rem;font-size:.9em}
+    table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.92rem}
+    th,td{border:1px solid rgba(255,255,255,.12);padding:.5rem .6rem;text-align:left}
+    th{background:rgba(255,255,255,.05)}
   </style>
 </head>
 <body>
   <header>
-    <strong>KORVETLIA PROSPECT</strong>
-    <nav>
-      <a href="/korvetlia-prospect-website/">Início</a>
-      <a href="/korvetlia-prospect-website/features">Funcionalidades</a>
-      <a href="/korvetlia-prospect-website/offline">Offline</a>
-      <a href="/korvetlia-prospect-website/platforms">Plataformas</a>
-      <a href="/korvetlia-prospect-website/downloads">Downloads</a>
-      <a href="/korvetlia-prospect-website/faq">FAQ</a>
+    <a class="brand" href={`${base}`}><img src={`${base}brand/monogram.png`} alt="Monograma KP" /> KORVETLIA PROSPECT</a>
+    <nav aria-label="Navegação principal">
+      {nav.map(([href, label]) => <a href={`${base.replace(/\/$/, '')}${href}`}>{label}</a>)}
     </nav>
   </header>
   <main>
     <slot />
   </main>
-  <footer>Korvetlia Prospect — CRM comercial offline-first. © 2026 Korvetlia Labs.</footer>
+  <footer>
+    <p>Korvetlia Prospect — CRM comercial offline-first. Licença MIT · Copyright (c) 2026 Jonathan de Brito.</p>
+    <p>
+      <a href={`${base.replace(/\/$/, '')}/sobre`}>Sobre</a>
+      <a href={`${base.replace(/\/$/, '')}/recursos`}>Recursos comerciais</a>
+      <a href={`${base.replace(/\/$/, '')}/privacidade`}>Privacidade</a>
+      <a href={`${base.replace(/\/$/, '')}/politica-de-privacidade`}>Política de privacidade</a>
+      <a href={`${base.replace(/\/$/, '')}/licenciamento`}>Licenciamento</a>
+      <a href={`${base.replace(/\/$|^$/g, '')}/contato`}>Contato</a>
+      <a href={`${base.replace(/\/$/, '')}/historico`}>Histórico</a>
+      <a href={`${base.replace(/\/$/, '')}/requisitos`}>Requisitos</a>
+      <a href="https://github.com/Korvetlia-Labs/korvetlia-prospect">GitHub</a>
+    </p>
+  </footer>
 </body>
 </html>

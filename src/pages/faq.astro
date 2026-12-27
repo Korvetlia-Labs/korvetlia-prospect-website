@@ -1,14 +1,14 @@
 ---
 import Base from '../layouts/Base.astro'
 ---
-<Base title="FAQ — Korvetlia Prospect">
+<Base title="Perguntas frequentes — Korvetlia Prospect">
   <h1>Perguntas frequentes</h1>
-  <h2>Preciso de internet?</h2>
-  <p>Não. O aplicativo funciona integralmente offline.</p>
-  <h2>Onde ficam meus dados?</h2>
-  <p>Em um banco SQLite local no seu dispositivo. Você controla backups e exportações.</p>
-  <h2>É gratuito?</h2>
-  <p>Sim, sem assinatura ou limitação artificial.</p>
-  <h2>Posso migrar dados?</h2>
-  <p>Sim, via importação CSV/XLSX/ODS e backup/restauração.</p>
+  <h2>Preciso de internet?</h2><p>Não. O aplicativo funciona integralmente offline, inclusive backup, exportação e relatórios.</p>
+  <h2>Onde ficam meus dados?</h2><p>Em um banco SQLite local no diretório de dados do seu usuário. Você controla backups e exportações.</p>
+  <h2>É gratuito?</h2><p>Sim. Licença MIT, sem assinatura, sem telemetria e sem limitações artificiais.</p>
+  <h2>Posso exportar meus dados?</h2><p>Sim: CSV, TSV, XLSX, ODS, JSON, PDF e pacote ZIP do workspace com manifesto e hashes SHA-256.</p>
+  <h2>Posso importar de planilhas?</h2><p>Sim: CSV, TSV, XLSX e ODS com pré-visualização, mapeamento automático de cabeçalhos, detecção de duplicidades e transação atômica.</p>
+  <h2>Funciona no Windows/macOS/Android/iOS?</h2><p>A arquitetura Tauri 2 é multiplataforma e os workflows estão preparados, porém nesta versão apenas Linux x86_64 foi compilado e validado. Veja <a href="/korvetlia-prospect-website/plataformas">Plataformas</a>.</p>
+  <h2>Meus dados são criptografados?</h2><p>Não na v1.0.0. O banco é um arquivo SQLite local sem criptografia. Proteja o dispositivo e os backups.</p>
+  <h2>Como faço backup?</h2><p>Em Configurações → Backup, escolha o diretório e clique em Criar backup. A restauração valida a integridade do arquivo antes de aplicar.</p>
 </Base>

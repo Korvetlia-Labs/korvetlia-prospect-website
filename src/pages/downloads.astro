@@ -2,14 +2,21 @@
 import Base from '../layouts/Base.astro'
 ---
 <Base title="Downloads — Korvetlia Prospect">
-  <h1>Downloads</h1>
-  <p>Os instaladores estão disponíveis nas <a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases">GitHub Releases</a>.</p>
-  <h2>Artefatos</h2>
+  <h1>Downloads — v1.0.0</h1>
+  <p>Artefatos publicados na release <a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/tag/v1.0.0">v1.0.0 no GitHub</a>. Verifique os checksums em <a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a>.</p>
+  <h2>Linux x86_64 (validado)</h2>
   <ul>
-    <li>Linux: .AppImage, .deb, .rpm</li>
-    <li>Windows: .exe, .msi</li>
-    <li>macOS: .dmg</li>
-    <li>Android: .apk</li>
+    <li><a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/korvetlia-prospect_1.0.0_amd64.AppImage">AppImage</a></li>
+    <li><a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/korvetlia-prospect_1.0.0_amd64.deb">Pacote DEB</a></li>
+    <li><a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/korvetlia-prospect-1.0.0-1.x86_64.rpm">Pacote RPM</a></li>
+    <li><a href="https://github.com/Korvetlia-Labs/korvetlia-prospect/releases/download/v1.0.0/korvetlia-prospect_1.0.0_x86_64.tar.gz">Pacote tar.gz</a></li>
   </ul>
-  <p style="color:var(--neutral);margin-top:1rem">Verifique os checksums SHA-256 publicados em cada release.</p>
+  <h2>Outras plataformas</h2>
+  <p>Os alvos Windows, macOS, Android e iOS estão preparados na toolchain Tauri e nos workflows de CI, mas ainda não possuem artefatos validados nesta versão. Consulte <a href="/korvetlia-prospect-website/plataformas">Plataformas</a>.</p>
+  <h2>Instalação rápida (Linux)</h2>
+  <ul>
+    <li>AppImage: <code>chmod +x korvetlia-prospect_1.0.0_amd64.AppImage</code> e execute.</li>
+    <li>DEB: <code>sudo dpkg -i korvetlia-prospect_1.0.0_amd64.deb</code>.</li>
+    <li>RPM: <code>sudo rpm -i korvetlia-prospect-1.0.0-1.x86_64.rpm</code>.</li>
+  </ul>
 </Base>

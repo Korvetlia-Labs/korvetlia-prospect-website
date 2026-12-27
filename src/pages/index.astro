@@ -3,28 +3,28 @@ import Base from '../layouts/Base.astro'
 ---
 <Base title="Korvetlia Prospect — CRM comercial offline-first">
   <section class="hero">
+    <img src="/korvetlia-prospect-website/brand/logo-full.png" alt="Logotipo Korvetlia Prospect" style="max-width:420px;width:100%;height:auto;margin-bottom:1rem" />
     <h1>Korvetlia Prospect</h1>
-    <p style="font-size:1.2rem;color:var(--neutral);max-width:700px;margin:0 auto 2rem">
-      CRM comercial completo, instalável e integralmente offline. Gestão de contatos, empresas, leads, oportunidades, funis, atividades, tarefas e relatórios — sem servidor, sem conta, sem internet.
-    </p>
-    <a class="btn" href="/korvetlia-prospect-website/downloads">Baixar</a>
-    <a class="btn" style="background:transparent;border:1px solid var(--cyan)" href="/korvetlia-prospect-website/features">Conhecer</a>
+    <p>CRM comercial completo, instalável e integralmente offline. Gerencie contatos, empresas, leads, oportunidades, funis, atividades, tarefas, produtos, propostas e relatórios — sem servidor, sem conta, sem assinatura e sem internet.</p>
+    <a class="btn" href="/korvetlia-prospect-website/downloads">Baixar v1.0.0</a>
+    <a class="btn ghost" href="/korvetlia-prospect-website/documentacao">Ver documentação</a>
   </section>
-  <section style="margin-top:2rem;padding:1.5rem;border:1px solid rgba(255,255,255,.1);border-radius:.8rem">
-    <h2>Apoie os projetos</h2>
-    <p>Gostou do meu trabalho? Sua contribuição ajuda a manter e desenvolver softwares, aplicativos, ferramentas digitais e projetos open source.</p>
-    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem">
-      <a href="https://www.buymeacoffee.com/jonathandebrito" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" /></a>
-      <a href="https://botapix.com/s/jonathandebrito" target="_blank"><img src="./assets/support/pix.png" alt="Apoie com um Pix" style="height: 60px !important; width: 217px !important;" /></a>
-    </div>
+  <div class="grid">
+    <div class="card"><h2 style="margin-top:0">100% offline</h2><p>Banco SQLite local no seu dispositivo. Funciona sem conexão para abrir, cadastrar, pesquisar, gerar relatórios, exportar e fazer backup.</p></div>
+    <div class="card"><h2 style="margin-top:0">Ciclo comercial completo</h2><p>Contatos, empresas, leads, pipelines configuráveis, oportunidades com valor ponderado, atividades, tarefas, agenda, produtos e propostas.</p></div>
+    <div class="card"><h2 style="margin-top:0">Exportação real</h2><p>CSV, TSV, XLSX, ODS, JSON, PDF e pacote ZIP do workspace com manifesto e hashes SHA-256. Importação de CSV, XLSX e ODS com pré-visualização.</p></div>
+    <div class="card"><h2 style="margin-top:0">Backup e integridade</h2><p>Backup consistente via SQLite, retenção configurável, restauração validada e verificação de integridade.</p></div>
+  </div>
+<section class="card support" aria-label="Apoie os projetos">
+  <h2 style="margin-top:0">☕ Apoie meus projetos</h2>
+  <p>Gostou do meu trabalho? Sua contribuição ajuda a manter e desenvolver softwares, aplicativos, ferramentas digitais e projetos open source.</p>
+  <div class="links">
+    <a href="https://www.buymeacoffee.com/jonathandebrito" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+    <a href="https://botapix.com/s/jonathandebrito" target="_blank"><img src="/korvetlia-prospect-website/assets/support/pix.png" alt="Apoie com um Pix" style="height: 60px !important; width: 217px !important;" ></a>
+  </div>
+</section>
+  <section class="card">
+    <h2 style="margin-top:0">Licença MIT</h2>
+    <p>O software e este website são distribuídos sob a licença MIT. Consulte <a href="/korvetlia-prospect-website/licenciamento">Licenciamento</a>.</p>
   </section>
-  <h2>Por que Prospect?</h2>
-  <ul>
-    <li>Funcionamento 100% offline, com banco SQLite local.</li>
-    <li>Exportação e importação completas: CSV, XLSX, ODS, PDF, JSON.</li>
-    <li>Backup e restauração verificados.</li>
-    <li>Funis comerciais configuráveis com Kanban.</li>
-    <li>Relatórios com dados reais.</li>
-    <li>Identidade visual profissional azul metálica.</li>
-  </ul>
 </Base>

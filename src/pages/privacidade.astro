@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="Privacidade e segurança — Korvetlia Prospect">
+  <h1>Privacidade e segurança</h1>
+  <ul>
+    <li>Nenhum dado é enviado a servidores externos.</li>
+    <li>Sem contas online, sem sincronização obrigatória, sem telemetria.</li>
+    <li>Consultas parametrizadas no backend Rust (proteção contra SQL injection).</li>
+    <li>CSP definida no aplicativo Tauri.</li>
+    <li>Exportação integral, exclusão e registro de operações (audit_events) para apoiar a LGPD.</li>
+    <li>Backup e restauração sob controle do usuário.</li>
+  </ul>
+  <h2>Limitações declaradas</h2>
+  <ul>
+    <li>O banco SQLite não é criptografado na v1.0.0.</li>
+    <li>Não há senha local de acesso na v1.0.0.</li>
+    <li>Arquivos de backup não são criptografados — proteja o diretório escolhido.</li>
+  </ul>
+  <p>Veja a <a href="/korvetlia-prospect-website/politica-de-privacidade">Política de Privacidade</a>.</p>
+</Base>

@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro'
+---
+<Base title="Plataformas suportadas — Korvetlia Prospect">
+  <h1>Plataformas</h1>
+  <p>Status real de suporte na versão 1.0.0 (não anunciamos plataformas não validadas como disponíveis):</p>
+  <table>
+    <thead><tr><th>Sistema</th><th>Arquitetura</th><th>Formatos</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Linux (Mint/Ubuntu/Debian)</td><td>x86_64</td><td>AppImage, DEB, RPM, tar.gz</td><td>Suportado e validado</td></tr>
+      <tr><td>Linux</td><td>ARM64</td><td>deb/rpm/AppImage</td><td>Aguardando runner ARM</td></tr>
+      <tr><td>Windows 10/11</td><td>x86_64 (ARM64 após validação)</td><td>EXE (NSIS), MSI</td><td>Preparado — aguardando runner/validação</td></tr>
+      <tr><td>macOS</td><td>Apple Silicon e Intel</td><td>DMG, APP</td><td>Preparado — aguardando runner Apple</td></tr>
+      <tr><td>Android</td><td>arm64-v8a, armeabi-v7a, x86_64</td><td>APK, AAB</td><td>Preparado — aguardando SDK Android/runner</td></tr>
+      <tr><td>iOS</td><td>arm64</td><td>IPA</td><td>Preparado — aguardando macOS/Xcode/credenciais Apple</td></tr>
+    </tbody>
+  </table>
+  <p class="muted">A interface é responsiva (navegação inferior no mobile, tabelas com rolagem e formulários adaptados), mas builds mobile ainda não foram testados em dispositivo.</p>
+</Base>

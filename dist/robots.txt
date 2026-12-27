@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://korvetlia-labs.github.io/korvetlia-prospect-website/sitemap.xml
